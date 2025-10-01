@@ -1,0 +1,440 @@
+/* ========================== */
+/* === ACCESSIBILITY HELPERS === */
+/* ========================== */
+
+/* Estilo para el enlace de salto cuando recibe foco */
+.skip-link:focus {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #000;
+    color: #fff;
+    padding: 10px;
+    z-index: 1056; /* Asegura que esté por encima de otros elementos (incluidos modales de Bootstrap) */
+    text-decoration: none;
+    /* Anula el ocultamiento visual */
+    clip: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+}
+
+/* Estilos de Foco Personalizados (Mejora de Accesibilidad WCAG AA/AAA) */
+/* Se aplican a elementos interactivos cuando reciben foco *visible* (generalmente por teclado) */
+a:focus-visible,
+button:focus-visible,
+input[type="search"]:focus-visible,
+input[type="text"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.card-link:focus-visible .card { /* Aplica el estilo a la tarjeta cuando el enlace contenedor tiene foco */
+    outline: 3px solid #02337E; /* Contorno azul oscuro con buen contraste sobre el fondo gris claro (#F1F1F1) */
+    outline-offset: 2px;        /* Pequeño espacio entre el elemento y el contorno */
+    /* Sombra sutil que coincide con el color del contorno */
+    box-shadow: 0 0 0 4px rgba(2, 51, 126, 0.25);
+    border-color: #02337E;       /* Cambia también el color del borde para consistencia */
+}
+
+/* Elimina el contorno por defecto SÓLO si :focus-visible está soportado y aplicado */
+/* Esto evita quitar el contorno por defecto en navegadores antiguos si los estilos :focus-visible no se aplican */
+a:focus, button:focus, input:focus, textarea:focus, select:focus, .card-link:focus {
+    outline: none;
+}
+
+
+/* ========================== */
+/* ===== NAVBAR STYLING ===== */
+/* ========================== */
+
+.navbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #dee2e6; /* Línea sutil debajo del navbar */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sombra suave para dar profundidad */
+}
+
+.navbar-brand {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-right: 1rem; /* Espacio a la derecha del logo */
+}
+
+.imgLogo {
+    width: 50px;
+    height: 50px;
+    border-radius: 25%; /* Bordes redondeados para el logo */
+}
+
+/* Estilo para los enlaces de navegación */
+.navbar-nav .nav-link {
+    text-transform: uppercase; /* Texto en mayúsculas */
+    font-weight: normal;
+    color: #495057; /* Color gris oscuro (Contraste 7.06:1 sobre blanco - Cumple WCAG AA) */
+    /* !important puede ser necesario aquí para sobrescribir paddings específicos de Bootstrap */
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    font-size: 0.9rem; /* Tamaño de fuente ligeramente reducido */
+    transition: color 0.2s ease-in-out; /* Transición suave al cambiar color */
+    cursor: pointer;
+    border: 2px solid transparent; /* Borde transparente para reservar espacio para el foco */
+    margin: -2px; /* Compensa el espacio del borde transparente */
+}
+
+/* Efecto hover para enlaces de navegación */
+.navbar-nav .nav-link:hover {
+    color: #212529; /* Color más oscuro al pasar el ratón */
+}
+
+/* Estilo para el enlace de navegación ACTIVO */
+.navbar-nav .nav-link.active {
+    font-weight: bold; /* Texto en negrita */
+    /* !important necesario para sobrescribir el color por defecto de Bootstrap con suficiente especificidad */
+    color: #212529 !important;
+    /* Opcional: añadir un borde inferior para el enlace activo */
+    /* border-bottom: 2px solid #02337E; */ /* Usar el azul oscuro compatible */
+}
+
+/* Ajustes responsivos para el Navbar en pantallas pequeñas */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        margin-top: 0.5rem; /* Espacio superior cuando el menú se colapsa */
+    }
+    .navbar-nav {
+        text-align: center; /* Centra los enlaces de navegación */
+    }
+     .navbar-nav .nav-link {
+        /* Reduce el padding en móvil */
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+        margin-bottom: 0.25rem; /* Pequeño espacio inferior entre enlaces */
+    }
+    /* Asegura que el formulario de búsqueda ocupe todo el ancho en móvil */
+    /* Este selector es un poco genérico, pero funciona en este caso específico */
+    /* Si añadieras otro .d-flex al navbar, podrías necesitar hacerlo más específico */
+    .navbar .d-flex {
+        margin-top: 1rem;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    .navbar .d-flex .form-control {
+        width: 100%;
+    }
+}
+
+/* ========================== */
+/* === END NAVBAR STYLING === */
+/* ========================== */
+
+
+/* Estilos Generales del Body */
+body {
+    background-color: rgb(241, 241, 241); /* Gris claro de fondo (#F1F1F1) */
+    margin: 0;
+    font-family: Arial, sans-serif; /* Fuente base */
+    max-width: 1200px; /* Ancho máximo del contenido */
+    margin-left: auto;
+    margin-right: auto; /* Centra el contenido */
+    padding: 0 20px; /* Espaciado lateral */
+    line-height: 1.6; /* Espaciado de línea mejora legibilidad (WCAG Text Spacing) */
+}
+
+/* ========================== */
+/* ====== CARD STYLING ====== */
+/* ========================== */
+
+/* Espaciado entre filas de tarjetas en vista de grid/móvil */
+.cardsMovil .row {
+   row-gap: 1.5rem; /* Equivalente a g-4 vertical de Bootstrap */
+}
+
+/* Contenedor del enlace que envuelve la tarjeta */
+.card-link {
+    text-decoration: none; /* Quita el subrayado del enlace */
+    color: inherit; /* Hereda el color del texto padre */
+    display: flex; /* Asegura que el enlace ocupe el espacio de la columna */
+    height: 100%; /* Asegura que el enlace ocupe toda la altura disponible */
+}
+/* Mantiene el color de texto al pasar el ratón o enfocar el enlace */
+.card-link:hover, .card-link:focus {
+    color: inherit;
+}
+
+
+/* Estilo base de la tarjeta */
+.card {
+    /* min-height en lugar de height permite que la tarjeta crezca si el contenido (texto) es más grande */
+    min-height: 480px;
+    display: flex;           /* Usa Flexbox para organizar el contenido interno */
+    flex-direction: column;  /* Apila los elementos (imagen, body) verticalmente */
+    width: 100%;             /* Asegura que la tarjeta llene el contenedor del enlace */
+    word-wrap: break-word;   /* Permite que palabras largas se rompan */
+    overflow: hidden;        /* Oculta contenido que se desborde (aunque min-height ayuda) */
+    border: 1px solid #ddd;  /* Borde sutil */
+    border-radius: 8px;      /* Esquinas redondeadas */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra base */
+    /* Transiciones suaves para efectos hover/focus */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave */
+    padding: 0;              /* Sin padding interno en el .card (se maneja en .card-body) */
+    margin-bottom: 0;        /* Sin margen inferior (el espaciado lo da .row) */
+    background-color: #ffffff; /* Fondo blanco */
+}
+
+/* Efecto Hover/Focus aplicado a la tarjeta a través del enlace contenedor */
+/* 'transform' es bueno para rendimiento (acelerado por GPU) */
+.card-link:hover .card,
+.card-link:focus-visible .card { /* Aplicar también en foco visible */
+     transform: translateY(-5px); /* Eleva ligeramente la tarjeta */
+     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+}
+
+
+/* Imagen superior de la tarjeta */
+.card-img-top {
+    width: 100%;         /* Ocupa todo el ancho */
+    height: 200px;       /* Altura fija para la imagen */
+    object-fit: contain; /* Escala la imagen manteniendo la proporción, sin recortar */
+    background-color: #ffffff; /* Fondo blanco por si las imágenes tienen transparencia */
+    padding: 5px;        /* Pequeño padding alrededor de la imagen */
+}
+
+/* Cuerpo de la tarjeta (contenido textual) */
+.card-body {
+    display: flex;
+    flex-direction: column; /* Apila título, descripción, precio */
+    flex-grow: 1;          /* Permite que el cuerpo ocupe el espacio restante */
+    padding: 15px;         /* Padding interno */
+    text-align: center;    /* Centra el contenido del body (título, precio, badge) */
+}
+
+/* Título de la tarjeta (H2 por semántica) */
+.card-title {
+    font-size: 1.15em;      /* Tamaño del título */
+    margin-bottom: 10px;    /* Espacio debajo del título */
+    min-height: 40px;       /* Altura mínima para alinear títulos si tienen 1 o 2 líneas */
+    display: flex;          /* Flexbox para centrar vertical y horizontalmente */
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;      /* Título en negrita */
+    color: #333;            /* Color oscuro con buen contraste */
+}
+
+/* Descripción de la tarjeta */
+.card-text-description {
+    flex-grow: 1;        /* Ocupa el espacio disponible antes del precio */
+    overflow: hidden;    /* Oculta el texto que desborda */
+    text-overflow: ellipsis; /* Añade "..." al final del texto cortado */
+    /* Técnica para limitar texto a un número de líneas (requiere prefijo -webkit-) */
+    display: -webkit-box;
+    -webkit-line-clamp: 5; /* Limita a 5 líneas */
+    -webkit-box-orient: vertical;
+    margin-bottom: 15px; /* Espacio debajo de la descripción */
+    font-size: 0.9em;    /* Tamaño de fuente ligeramente menor */
+    line-height: 1.4;    /* Espaciado de línea */
+    color: #333;         /* Color oscuro (CORREGIDO de #555 para mejor contraste) */
+    text-align: left;    /* Alinea el texto de descripción a la izquierda para legibilidad */
+}
+
+/* Precio en la tarjeta */
+.card-price {
+    font-weight: bold;  /* Precio en negrita */
+    margin-top: auto;   /* Empuja el precio hacia abajo (si la descripción no llena el espacio) */
+    margin-bottom: 8px; /* Espacio debajo del precio, antes del badge */
+    font-size: 1.1em;   /* Tamaño del precio */
+    color: #333;        /* Color oscuro */
+}
+
+/* Badge "Novedad" */
+.badge.bg-success {
+    font-size: 0.8em;       /* Tamaño del texto del badge */
+    padding: 0.4em 0.8em;   /* Padding interno del badge */
+    background-color: #28D785; /* Fondo verde brillante (CORREGIDO para coincidir con la imagen deseada) */
+    color: #212529;          /* Texto oscuro (Contraste 8.18:1 - Cumple WCAG AAA) */
+    border-radius: 5px;     /* Esquinas redondeadas */
+    border: 1px solid #1fae69;/* Borde verde ligeramente más oscuro para definición */
+}
+/* === FIN CARD STYLING === */
+
+
+/* ========================== */
+/* == DETAIL VIEW STYLING === */
+/* ========================== */
+
+/* Contenedor principal de la vista de detalle */
+.detail-view {
+    background-color: #fff; /* Fondo blanco para la sección de detalle */
+    padding: 2rem;          /* Padding generoso */
+    border-radius: 8px;     /* Esquinas redondeadas */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Sombra sutil */
+}
+
+/* Título H2 en la vista de detalle */
+.detail-view h2.card-title { /* Reutiliza la clase pero puede tener estilos específicos aquí si es necesario */
+    font-weight: bold;
+    color: #333;
+}
+
+/* Estilos para el Breadcrumb (migas de pan) */
+.detail-view .breadcrumb {
+    margin-bottom: 1.5rem; /* Espacio debajo del breadcrumb */
+}
+.detail-view .breadcrumb a {
+    text-decoration: none; /* Sin subrayado por defecto */
+    color: #02337E; /* Azul oscuro compatible para los enlaces */
+}
+.detail-view .breadcrumb a:hover,
+.detail-view .breadcrumb a:focus {
+    text-decoration: underline; /* Subrayado en hover/focus */
+}
+.detail-view .breadcrumb .active {
+    color: #495057; /* Color gris para el elemento activo (página actual) */
+}
+
+
+/* Contenedor de la imagen en la vista de detalle */
+.image-container {
+    position: relative; /* Necesario si se añaden elementos absolutos dentro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;       /* Altura automática basada en la imagen */
+    padding: 10px;      /* Pequeño padding */
+}
+
+/* Texto principal en la vista de detalle y "Sobre Nosotros" */
+.txtSobreNosotros {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #333;
+    text-align: left; /* Evita justificar texto para mejor legibilidad */
+}
+
+
+/* Imagen principal en la vista de detalle */
+.imagenApar {
+    width: 100%;         /* Ancho máximo del contenedor */
+    max-width: 350px;    /* Límite de tamaño para la imagen */
+    height: auto;        /* Altura automática para mantener proporción */
+    object-fit: contain; /* Asegura que toda la imagen sea visible */
+    /* mix-blend-mode puede ser costoso en rendimiento si se anima o usa en exceso */
+    /* mix-blend-mode: multiply; */ /* Comentado por si causa problemas, integra la imagen con fondos blancos */
+    border-radius: 8px;  /* Esquinas redondeadas */
+}
+
+/* Bloque de texto en la vista de detalle */
+.fondoTexto {
+    background-color: #f8f9fa; /* Fondo gris muy claro para el bloque de texto */
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0; /* Margen vertical */
+    /* Sombra opcional, puede quitarse si .detail-view ya tiene sombra */
+    /* box-shadow: 0 2px 5px rgba(0,0,0,0.1); */
+}
+.fondoTexto .card-text { /* Texto dentro del bloque */
+    text-align: left;
+    line-height: 1.6;
+    color: #333;
+}
+.fondoTexto .card-price { /* Precio dentro del bloque */
+    color: #198754; /* Precio en verde (diferente al de la tarjeta) */
+}
+/* === FIN DETAIL VIEW STYLING === */
+
+
+/* ========================== */
+/* == SOBRE NOSOTROS STYLING == */
+/* ========================== */
+.sobre-nosotros-section h1 {
+     margin-bottom: 2rem !important; /* Más espacio debajo del título H1 */
+}
+.img-fluid.rounded.shadow-sm {
+    border: 1px solid #eee; /* Borde muy sutil para las imágenes de esta sección */
+}
+/* === FIN SOBRE NOSOTROS STYLING === */
+
+
+/* ========================== */
+/* === RESPONSIVE DESIGN === */
+/* ========================== */
+
+/* Medium devices (tablets, < 992px) */
+@media (max-width: 991.98px) {
+    .card {
+         min-height: 460px; /* Ajusta altura mínima si es necesario en tablet */
+    }
+    .card-text-description {
+        -webkit-line-clamp: 4; /* Muestra una línea menos de descripción */
+    }
+    .txtSobreNosotros {
+        font-size: 0.95em; /* Texto ligeramente más pequeño */
+    }
+    .detail-view {
+         padding: 1.5rem; /* Menos padding en la vista de detalle */
+    }
+}
+
+
+/* Small devices (landscape phones, < 768px) */
+@media (max-width: 767.98px) {
+    body {
+        padding: 0 10px; /* Reduce padding lateral del body */
+        line-height: 1.5; /* Ajusta ligeramente interlineado si es necesario */
+    }
+
+    .card {
+        min-height: auto; /* Permite que las tarjetas se encojan verticalmente */
+    }
+
+    .card-img-top {
+        height: 180px; /* Reduce altura de imagen en tarjetas */
+        padding: 5px;
+    }
+
+     .card-title {
+        font-size: 1.1em; /* Ajusta tamaño de título */
+        min-height: auto; /* Quita altura mínima en móvil */
+    }
+
+    .card-text-description {
+        -webkit-line-clamp: 4; /* Mantiene 4 líneas de descripción */
+        font-size: 0.85em; /* Reduce tamaño de fuente de descripción */
+    }
+
+    /* Ajustes vista detalle en móvil */
+    .detail-view {
+         padding: 1rem; /* Aún menos padding */
+         margin-top: 1rem; /* Espacio superior */
+    }
+    .detail-view h1.h2 { /* Reduce tamaño del título principal */
+        font-size: 1.5rem;
+    }
+
+    .imagenApar {
+        max-width: 280px; /* Imagen más pequeña en detalle */
+    }
+
+    .fondoTexto {
+        padding: 20px; /* Menos padding en bloque de texto */
+    }
+
+    /* Ajustes sección Sobre Nosotros en móvil */
+    .sobre-nosotros-section .row.mb-5.align-items-center .col-md-5,
+    .sobre-nosotros-section .row.mb-5.align-items-center .col-md-7 {
+        text-align: center; /* Centra el contenido de las columnas */
+    }
+    .sobre-nosotros-section .row.mb-5.align-items-center .col-md-5 img {
+         margin-top: 15px;    /* Espacio vertical para la imagen */
+         margin-bottom: 15px;
+         max-width: 80%;      /* Evita que la imagen ocupe todo el ancho */
+         height: auto;
+         display: inline-block; /* Necesario para centrar con text-align: center */
+     }
+    .sobre-nosotros-section .row.mb-5.align-items-center .col-md-7 {
+         margin-bottom: 15px; /* Espacio debajo del texto antes de la siguiente imagen */
+     }
+     /* Asegura que el texto siga alineado a la izquierda dentro de su columna centrada */
+     .txtSobreNosotros {
+        text-align: left;
+     }
+
+}
+/* === FIN RESPONSIVE DESIGN === */

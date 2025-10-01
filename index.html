@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- El título se actualiza dinámicamente con JS -->
+    <title>Tecnológicos</title>
+    <!-- Bootstrap CSS desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Asegúrate de que tu CSS personalizado se enlace DESPUÉS de Bootstrap -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/DDMWs0K/a962a3ee-2d3c-4c71-b8ec-8bfe4ec750b1.png">
+</head>
+<body>
+    <!-- Enlace de salto para usuarios de teclado (Accesibilidad) -->
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Saltar al contenido principal</a>
+
+    <!-- Menú de navegación principal (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white" aria-label="Menú principal">
+        <div class="container-fluid">
+            <!-- Logo -->
+            <a class="navbar-brand" href="#/" aria-label="Tecnológicos - Inicio">
+                <img class="imgLogo" src="https://i.ibb.co/DDMWs0K/a962a3ee-2d3c-4c71-b8ec-8bfe4ec750b1.png" alt="Tecnológicos Logo">
+            </a>
+            <!-- Botón Toggler para móvil -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Contenedor de enlaces y búsqueda -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Enlaces de navegación (Centrados) -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" id="inicio" href="#/">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="novedades" href="#novedades">NOVEDADES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="sobreNosotros" href="#sobre-nosotros">SOBRE NOSOTROS</a>
+                    </li>
+                </ul>
+                <!-- Formulario de Búsqueda (Derecha) -->
+                <!-- CORRECCIÓN: Eliminado 'd-lg-flex' redundante -->
+                <form class="d-flex ms-lg-auto" role="search" aria-label="Buscar móviles">
+                    <!-- Etiqueta oculta visualmente para accesibilidad del input -->
+                    <label for="searchInput" class="visually-hidden">Buscar modelo de móvil</label>
+                    <input id="searchInput" class="form-control me-2" type="search" placeholder="Búsqueda modelo" aria-label="Campo de búsqueda de modelo de móvil" autocomplete="off">
+                     <!-- Botón de búsqueda opcional (actualmente comentado) -->
+                     <!-- <button class="btn btn-outline-success" type="submit">Buscar</button> -->
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <!-- id="main-content" es el destino del skip link -->
+    <!-- tabindex="-1" permite que reciba foco programáticamente (JS) sin estar en el orden de tabulación natural -->
+    <main id="main-content" tabindex="-1">
+         <!-- Región ARIA Live: Anuncia cambios (resultados de búsqueda) a lectores de pantalla (Accesibilidad) -->
+         <!-- aria-live="polite": Anuncia cuando el usuario esté inactivo -->
+         <!-- aria-atomic="true": Anuncia toda la región cada vez que cambia -->
+         <div id="search-results-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+         <!-- Contenedor donde se cargarán las tarjetas o vistas -->
+        <div id="salidaCards" >
+            <!-- Mensaje inicial mientras carga el JS -->
+             <p class="text-center mt-5">Cargando móviles...</p>
+        </div>
+    </main>
+
+    <!-- Pie de página opcional -->
+    <footer class="container text-center mt-5 mb-3">
+        <p><small>© 2024 Tecnológicos. Todos los derechos reservados.</small></p>
+    </footer>
+
+
+    <!-- Bootstrap JS Bundle (incluye Popper) desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Tu script JS personalizado -->
+    <!-- 'defer' asegura que el script se ejecute después de analizar el HTML pero se descarga en paralelo -->
+    <script src="index.js" defer></script>
+</body>
+</html>
